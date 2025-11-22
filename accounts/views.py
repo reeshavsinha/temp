@@ -547,27 +547,28 @@ def reset_user_password(request, pk):
         user.set_password(new_password)
         user.save()
         
-        # Optionally send email with new password
-        send_email = request.POST.get("send_email", False)
-        if send_email and user.email:
+        # Send email with new password if user has email
+        if user.email:
             send_new_account_email(user, new_password)
             messages.success(
                 request,
-                f"Password for {user.get_full_name} has been reset. "
-                f"New password: {new_password}. Email sent to {user.email}."
+                f"Password for {user.get_full_name} has been reset successfully. "
+                f"New password: <strong>{new_password}</strong>. "
+                f"An email with the new password has been sent to {user.email}."
             )
         else:
             messages.success(
                 request,
-                f"Password for {user.get_full_name} has been reset. "
-                f"New password: {new_password}"
+                f"Password for {user.get_full_name} has been reset successfully. "
+                f"New password: <strong>{new_password}</strong> "
+                f"(No email sent - user has no email address)."
             )
         
-        # Redirect back to the appropriate list based on user type
+        # Redirect back to the edit page to show the message
         if user.is_student:
-            return redirect("student_list")
+            return redirect("student_edit", pk=user.pk)
         elif user.is_lecturer:
-            return redirect("lecturer_list")
+            return redirect("staff_edit", pk=user.pk)
         else:
             return redirect("admin_panel")
     
