@@ -21,6 +21,7 @@ from .forms import (
 )
 from .models import User, Student, Parent
 from .filters import LecturerFilter, StudentFilter
+from .utils import generate_password, send_new_account_email
 
 # to generate pdf from template we need the following
 from django.http import HttpResponse
@@ -530,6 +531,48 @@ class ParentAdd(CreateView):
     model = Parent
     form_class = ParentAddForm
     template_name = "accounts/parent_form.html"
+
+
+@login_required
+@admin_required
+def reset_user_password(request, pk):
+    """
+    Admin view to reset a user's password.
+    Generates a new random password and optionally sends it via email.
+    """
+    user = get_object_or_404(User, pk=pk)
+    
+    if request.method == "POST":
+        new_password = generate_password()
+        user.set_password(new_password)
+        user.save()
+        
+        # Optionally send email with new password
+        send_email = request.POST.get("send_email", False)
+        if send_email and user.email:
+            send_new_account_email(user, new_password)
+            messages.success(
+                request,
+                f"Password for {user.get_full_name} has been reset. "
+                f"New password: {new_password}. Email sent to {user.email}."
+            )
+        else:
+            messages.success(
+                request,
+                f"Password for {user.get_full_name} has been reset. "
+                f"New password: {new_password}"
+            )
+        
+        # Redirect back to the appropriate list based on user type
+        if user.is_student:
+            return redirect("student_list")
+        elif user.is_lecturer:
+            return redirect("lecturer_list")
+        else:
+            return redirect("admin_panel")
+    
+    # If GET request, show confirmation page or redirect
+    return redirect("admin_panel")
 
 
 # def parent_add(request):

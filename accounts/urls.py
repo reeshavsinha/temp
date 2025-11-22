@@ -28,6 +28,7 @@ from .views import (
     register,
     render_lecturer_pdf_list,  # new
     render_student_pdf_list,  # new
+    reset_user_password,
 )
 
 # from .forms import EmailValidationOnForgotPassword
@@ -48,6 +49,7 @@ urlpatterns = [
     path("student/add/", student_add_view, name="add_student"),
     path("student/<int:pk>/edit/", edit_student, name="student_edit"),
     path("students/<int:pk>/delete/", delete_student, name="student_delete"),
+    path("user/<int:pk>/reset-password/", reset_user_password, name="reset_user_password"),
     path(
         "edit_student_program/<int:pk>/",
         edit_student_program,
