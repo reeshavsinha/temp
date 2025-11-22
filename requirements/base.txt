@@ -1,20 +1,19 @@
 pytz==2022.7  # https://github.com/stub42/pytz
-Pillow==9.3.0  # https://github.com/python-pillow/Pillow        
+Pillow>=10.0.0  # https://github.com/python-pillow/Pillow (updated for Python 3.14 compatibility)
 whitenoise==6.2.0  # https://github.com/evansd/whitenoise
 
 # Django
 # ------------------------------------------------------------------------------
-django==4.0.8  # pyup: < 4.1  # https://www.djangoproject.com/
+django>=4.2,<5.0  # Updated for compatibility with django-modeltranslation 0.19.9 and Python 3.14
 django-model-utils==4.3.1  # https://github.com/jazzband/django-model-utils
 django-crispy-forms==1.14.0  # https://github.com/django-crispy-forms/django-crispy-forms
 crispy-bootstrap5==0.7  # https://github.com/django-crispy-forms/crispy-bootstrap5
 django-filter==23.5 # https://github.com/carltongibson/django-filter
-django-modeltranslation==0.18.11  # https://github.com/Buren/django-modeltranslation
 
 # Django REST Framework
 djangorestframework==3.14.0  # https://github.com/encode/django-rest-framework
 django-cors-headers==3.13.0 # https://github.com/adamchainz/django-cors-headers
-django-modeltranslation==0.19.9
+django-modeltranslation==0.19.9  # https://github.com/Buren/django-modeltranslation
 
 # PDF generator
 reportlab==4.0.4
