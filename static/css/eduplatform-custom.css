@@ -1,0 +1,187 @@
+/* =============================================== */
+/* Modern UI Improvements for eduPlatform */
+/* ================================================== */
+
+/* Enhanced card styling */
+.bg-white.border {
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.3s ease !important;
+  overflow: hidden;
+}
+
+.bg-white.border:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-2px);
+}
+
+/* Improved card headers */
+.card-header-ne {
+  border-radius: 12px 12px 0 0 !important;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Better button styling */
+.btn {
+  border-radius: 8px !important;
+  font-weight: 500;
+  transition: all 0.3s ease !important;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%) !important;
+}
+
+/* Enhanced sidebar */
+#side-nav ul li a {
+  border-radius: 0 25px 25px 0 !important;
+  margin-right: 10px;
+}
+
+#side-nav ul li a:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%) !important;
+  color: #667eea !important;
+  padding-left: 1.5rem;
+}
+
+#side-nav ul li.active a {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
+}
+
+/* Modern navbar */
+#top-navbar {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+#top-navbar .form-header .form-control {
+  border-radius: 25px !important;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+#top-navbar .form-header .form-control:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+#top-navbar .form-header .btn-dark {
+  border-radius: 0 25px 25px 0 !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+}
+
+/* Enhanced avatar */
+.avatar {
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Improved title styling */
+.title-1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.title-1::before {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+}
+
+/* Better news/events gradient */
+.news {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.events {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+}
+
+/* Smooth transitions for interactive elements */
+a, button, .btn, .card, .dropdown-item {
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Improved dropdown */
+.dropdown-menu {
+  border-radius: 12px !important;
+  border: none !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  padding: 8px;
+}
+
+.dropdown-menu .dropdown-item {
+  border-radius: 8px;
+  margin: 2px 0;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  transform: translateX(4px);
+}
+
+/* Enhanced form inputs */
+.au-input, .form-control {
+  border-radius: 8px !important;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.au-input:focus, .form-control:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+/* Better scrollbar */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Enhanced badge styling */
+.badge {
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-weight: 500;
+}
+
+.bg-purple {
+  background-color: #6f42c1 !important;
+}
+
+/* Improved spacing for cards */
+.card-header-ne.p-3 {
+  padding: 1rem !important;
+}
+
+/* Better text readability */
+.p-3 {
+  line-height: 1.6;
+}
+

@@ -62,30 +62,35 @@
         {% for item in items %}
         <div class="col-md-4 mb-4">
             <div class="bg-white border">
-                <div class="card-header-ne {% if item.posted_as == 'News' %}{% trans 'news' %}{% else %}{% trans 'events' %}{% endif %} p-2">
-                    <span class="p-0">
+                <div class="card-header-ne {% if item.posted_as == 'News' %}{% trans 'news' %}{% else %}{% trans 'events' %}{% endif %} p-3">
+                    <span class="p-0 fw-bold">
                         {{ item.title|title }}
                     </span>
                     {% if request.user.is_superuser %}
                     <div class="dropstart">
-                        <button class="btn btn-sm" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn btn-sm btn-light" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="fas fa-ellipsis-v text-white"></i>
                         </button>
                         <div class="dropdown-menu">
                             <a class="dropdown-item" href="{% url 'edit_post' pk=item.id %}"><i
-                                    class="fas fa-pencil-alt"></i>{% trans 'Edit' %}</a>
-                            <a class="dropdown-item" href="{% url 'delete_post' pk=item.id %}"><i
-                                    class="fas fa-trash-alt"></i>{% trans 'Delete' %}</a>
+                                    class="fas fa-pencil-alt me-2"></i>{% trans 'Edit' %}</a>
+                            <a class="dropdown-item text-danger" href="{% url 'delete_post' pk=item.id %}"><i
+                                    class="fas fa-trash-alt me-2"></i>{% trans 'Delete' %}</a>
                         </div>
                     </div>
                     {% endif %}
                 </div>
 
-                <div class="p-2 my-2" style="min-height: 120px;">{{ item.summary }}</div>
+                <div class="p-3 my-2" style="min-height: 120px; line-height: 1.6;">{{ item.summary }}</div>
 
-                <div class="bg-light p-1 small text-secondary text-end pe-3">
-                    <i class="fa fa-calendar small unstyled"></i>
-                    {{ item.updated_date|timesince }} {% trans 'ago' %}
+                <div class="bg-light p-2 small text-secondary d-flex justify-content-between align-items-center pe-3">
+                    <span>
+                        <i class="fa fa-calendar small unstyled me-1"></i>
+                        {{ item.updated_date|timesince }} {% trans 'ago' %}
+                    </span>
+                    <span class="badge {% if item.posted_as == 'News' %}bg-primary{% else %}bg-purple{% endif %}">
+                        {{ item.posted_as }}
+                    </span>
                 </div>
 
             </div>
